@@ -10,9 +10,12 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 const draw = await browser.newPage();
 for (const size of [16, 32, 48, 128]) {
   await draw.setViewportSize({ width: size, height: size });
-  await draw.setContent(`<style>*{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`);
+  const gap = size === 128 ? 16 : 0; // the store wants 96x96 artwork with clear space around it
+  const art = size - gap * 2;
+  await draw.setContent(`<style>*{margin:0}svg{display:block;margin:${gap}px;width:${art}px;height:${art}px}</style>${svg}`);
   await draw.screenshot({ path: at(`extension/icons/icon${size}.png`), omitBackground: true });
 }
+writeFileSync(at("extension/icons/logo.svg"), svg); // for the popup
 const brand = "margin:0;background:linear-gradient(135deg,#17142b,#33248a);color:#fff;font-family:system-ui";
 await draw.setViewportSize({ width: 440, height: 280 });
 await draw.setContent(`<body style="${brand};height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
