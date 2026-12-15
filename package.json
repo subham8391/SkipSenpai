@@ -1,0 +1,13 @@
+{
+  "name": "skipsenpai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "images": "node scripts/images.mjs",
+    "test": "node --test tests/skip-rules.test.mjs tests/browser.test.mjs",
+    "build": "sh scripts/build.sh"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.63.0"
+  }
+}

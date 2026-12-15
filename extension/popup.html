@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SkipSenpai</title>
+  <style>
+    body { width: 250px; margin: 0; padding: 14px; font: 14px system-ui, sans-serif; background: #17142b; color: #fff; }
+    header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    header img { width: 32px; height: 32px; }
+    h1 { font-size: 16px; margin: 0; }
+    label { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; cursor: pointer; }
+    input { accent-color: #7c5cff; width: 16px; height: 16px; }
+    hr { border: 0; border-top: 1px solid #322c55; margin: 8px 0; }
+    footer { margin-top: 10px; font-size: 11px; color: #a29cc4; }
+  </style>
+</head>
+<body>
+  <header><img src="icons/icon128.png" alt=""><h1>SkipSenpai</h1></header>
+  <label>Skip intro <input type="checkbox" id="skipIntro"></label>
+  <label>Skip recap <input type="checkbox" id="skipRecap"></label>
+  <label>Skip credits / outro <input type="checkbox" id="skipCredits"></label>
+  <hr>
+  <label>Group History by anime <input type="checkbox" id="groupHistory"></label>
+  <footer>Not affiliated with Crunchyroll.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>
